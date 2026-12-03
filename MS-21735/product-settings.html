@@ -3923,7 +3923,7 @@ body { margin:0; border:0; } /* (구)페이지 제어용 */
                 &lt;dd&gt; - &#39;노출안함&#39; 선택시 상품 노출 여부와 관계없이 쇼핑몰 화면에 노출되지 않습니다. &lt;/dd&gt;
             &lt;/dl&gt;
             &lt;div class=&quot;cont-hd&quot; style=&quot;padding-bottom:10px;&quot;&gt;
-                &lt;h3 id=&quot;consumer-price-basis-heading&quot;&gt;비교가격 산정 기준 설정&lt;/h3&gt;
+                &lt;h3 id=&quot;consumer-price-basis-heading&quot;&gt;기준가격 산정기준 설정&lt;/h3&gt;
             &lt;/div&gt;
             &lt;div class=&quot;cont-tbl&quot;&gt;
                 &lt;table aria-labelledby=&quot;consumer-price-basis-heading&quot;&gt;
@@ -3941,21 +3941,24 @@ body { margin:0; border:0; } /* (구)페이지 제어용 */
                             &lt;/td&gt;
                         &lt;/tr&gt;
                         &lt;tr id=&quot;consumer-price-basis-detail&quot; style=&quot;display:none;&quot;&gt;
-                            &lt;th scope=&quot;row&quot;&gt;&lt;div class=&quot;txt-l&quot;&gt;&lt;label for=&quot;consumer-price-basis-content&quot;&gt;비교가격 산정기준&lt;/label&gt;&lt;/div&gt;&lt;/th&gt;
+                            &lt;th scope=&quot;row&quot;&gt;&lt;div class=&quot;txt-l&quot;&gt;&lt;label for=&quot;consumer-price-basis-content&quot;&gt;기준가격 산정기준&lt;/label&gt;&lt;/div&gt;&lt;/th&gt;
                             &lt;td&gt;
                                 &lt;div class=&quot;txt-l&quot;&gt;
-                                    &lt;textarea id=&quot;consumer-price-basis-content&quot; name=&quot;consumer_price_basis_content&quot; style=&quot;width:100%; height:100px; box-sizing:border-box;&quot;&gt;비교가격 산정 기준 안내
+                                    &lt;textarea id=&quot;consumer-price-basis-content&quot; name=&quot;consumer_price_basis_content&quot; style=&quot;width:100%; height:100px; box-sizing:border-box;&quot;&gt;기준가격 산정 안내
 
-비교가격은 판매자가 아래 기준을 바탕으로 정한 가격입니다.
+기준가격은 판매자가 상품에 따라 아래와 같은 기준을 참고해 정한 가격입니다.
 
 [종전 거래 가격]
-판매자가 최근 상당 기간(약 20일) 동안 동일한 상품을 판매한 사실이 있는 경우, 그 기간에 해당 상품에 붙인 가격입니다.
+판매자가 최근 상당 기간(약 20일) 동안 동일한 상품을 판매한 가격입니다. 이 기간에 실제 거래가격이 바뀌었다면 가장 낮은 실거래가격을 기준으로 합니다.
 
-[공식 판매처의 실제 판매 가격]
-공식 판매처가 동일한 상품을 실제로 판매할 때 적용하는 가격입니다.
+[다른 판매처의 실제 판매 가격]
+공식 판매처 등 다른 판매처가 동일한 상품을 같은 조건으로 실제 판매하는 가격입니다.
 
 [시가]
-판매자가 속한 거래 지역에서 상당수 사업자가 동일한 상품을 판매하는 가격입니다.&lt;/textarea&gt;
+판매자가 속한 거래 지역에서 상당수 판매자가 동일한 상품을 판매하는 가격입니다.
+
+[희망소매가격]
+제조사나 수입업체 등이 해당 상품의 소매 판매에 참고하도록 미리 공표한 권장 가격입니다.&lt;/textarea&gt;
                                 &lt;/div&gt;
                             &lt;/td&gt;
                         &lt;/tr&gt;
@@ -3964,7 +3967,8 @@ body { margin:0; border:0; } /* (구)페이지 제어용 */
             &lt;/div&gt;
             &lt;dl class=&quot;cont-dl-txt on&quot;&gt;
                 &lt;dt&gt;&lt;strong&gt;알림&lt;/strong&gt;&lt;/dt&gt;
-                &lt;dd&gt; - 사용으로 설정하면 상품 상세 페이지와 미리보기에서 비교가격 옆 알림 아이콘을 눌러 입력한 산정 기준을 확인할 수 있습니다. &lt;/dd&gt;
+                &lt;dd&gt; - 사용으로 설정하면 상품 상세 페이지와 미리보기에서 기준가격 옆 알림 아이콘을 눌러 입력한 산정 기준을 확인할 수 있습니다. &lt;/dd&gt;
+                &lt;dd&gt; - 쇼핑몰에 표시되는 기준가격(소비자가격, 할인 전 판매가격 등)은 안내 문구에 기재한 산정 기준에 맞게 설정해 주세요. 객관적인 근거 없이 기준가격을 표시하거나 실제보다 높여 표시하면 관련 법령에 따라 법적 책임을 질 수 있습니다. &lt;/dd&gt;
             &lt;/dl&gt;
 
 
@@ -4404,8 +4408,8 @@ function restoreSettings() {
         if (field.type === &#39;radio&#39; || field.type === &#39;checkbox&#39;) field.checked = checked;
         else if (field.name === &#39;consumer_price_basis_content&#39;) {
             const previousDefault = field.defaultValue
-                .replace(&#39;비교가격 산정 기준 안내&#39;, &#39;소비자가 산정 기준 안내&#39;)
-                .replace(&#39;비교가격은 판매자가&#39;, &#39;소비자가는 판매자가&#39;);
+                .replace(&#39;기준가격 산정 안내&#39;, &#39;소비자가 산정 기준 안내&#39;)
+                .replace(&#39;기준가격은 판매자가&#39;, &#39;소비자가는 판매자가&#39;);
             field.value = value === previousDefault ? field.defaultValue : value;
         } else field.value = value;
     });
